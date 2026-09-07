@@ -48,7 +48,11 @@
     "context7@claude-plugins-official": true,
     "caveman@caveman": true,
     "superpowers@claude-plugins-official": true,
-    "warp@claude-code-warp": true
+    "warp@claude-code-warp": true,
+    "go@go-skills": true,
+    "go-spec-reviewer@go-skills": true,
+    "cobra-viper@go-skills": true,
+    "go-release@go-skills": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -73,6 +77,12 @@
       "source": {
         "source": "github",
         "repo": "warpdotdev/claude-code-warp"
+      }
+    },
+    "go-skills": {
+      "source": {
+        "source": "github",
+        "repo": "spf13/go-skills"
       }
     }
   },

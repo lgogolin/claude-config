@@ -12,11 +12,12 @@ paths:
 
 - **gofmt** and **goimports** are mandatory — no style debates
 
-## Modern Go (target 1.22+)
+## Modern Go (target 1.27)
 
 - Prefer stdlib: `slices`, `maps`, `cmp`, `errors.Join`, built-in `min`/`max`, `range` over int
 - `any`, not `interface{}`
 - Never start a goroutine without a clear stop (context cancel or closed channel)
+- For 1.26 and 1.27 additions, see [modern-go.md](./modern-go.md)
 
 ## Reference
 

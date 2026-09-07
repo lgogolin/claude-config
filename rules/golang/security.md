@@ -24,6 +24,11 @@ if apiKey == "" {
   gosec ./...
   ```
 
+## File Paths From Untrusted Input
+
+Use `os.Root` — see [modern-go.md](./modern-go.md). Never rely on
+`filepath.Join` alone.
+
 ## Context & Timeouts
 
 Always use `context.Context` for timeout control:

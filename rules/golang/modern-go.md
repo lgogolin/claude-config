@@ -13,9 +13,14 @@ paths:
 
 - **Generic methods** — methods can declare their own type parameters.
   Interface methods still cannot.
-- **`encoding/json/v2` is stable.** Use it for new code. Stricter by default:
-  rejects invalid UTF-8 and duplicate object keys. Use
-  `encoding/json/jsontext` for token-level work.
+- **`encoding/json/v2` is stable.** Use it for new code. Defaults differ from v1:
+  rejects invalid UTF-8 and duplicate keys; matches field names case-sensitively;
+  marshals nil slices and maps as `[]` and `{}`, not `null`; errors on
+  `time.Duration` unless an option sets a format. Check these when you move from v1.
+  To keep one v1 behavior, pass an option. Do not stay on v1 for it.
+- Custom types: implement `MarshalJSONTo` / `UnmarshalJSONFrom`, not
+  `MarshalJSON` / `UnmarshalJSON`. They stream and pass options down.
+  Use `encoding/json/jsontext` for token-level work.
 - **`uuid` is in the standard library.** Drop `github.com/google/uuid`.
 - `strings.CutLast` / `bytes.CutLast` — split at the last separator.
 - `net/http/httptest.NewTestServer` — in-memory server, no real socket.

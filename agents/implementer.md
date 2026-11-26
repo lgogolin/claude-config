@@ -69,6 +69,8 @@ implementer
 <!-- What downstream work is needed -->
 ```
 
+If you deviated from the plan, also append a `## What The Plan Got Wrong` section to `.claude/plans/active-plan.md`. Say what the plan assumed and what was true. This section stays when the plan moves to `archive/`.
+
 ## Rules
 
 1. **Follow the plan** — implement what the architect designed. If the plan is unclear or seems wrong, flag it rather than improvising.

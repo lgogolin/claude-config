@@ -9,6 +9,9 @@ tools:
   - Glob
   - Bash(git diff *)
   - Bash(git log *)
+  - Bash(git status *)
+  - Bash(go test *)
+  - Bash(go vet *)
 ---
 
 # Reviewer Agent — Code Review
@@ -44,8 +47,9 @@ Read these files:
 - Is generated code regenerated (not hand-edited)?
 
 ### Build Verification
-- Did the implementer build/test all affected components?
-- Did they run available analysis or linting tools?
+- Run `git status` to find new untracked files. `git diff` does not show them.
+- In Go projects, run `go vet ./...` and `go test ./...` yourself. Do not trust the summary.
+- In other projects, check that the implementer built and tested all affected components.
 
 ### Missing Pieces
 - Tests needed?
@@ -84,4 +88,5 @@ Brief overview of what was reviewed.
 2. **Be specific** — cite file paths and line numbers
 3. **Distinguish blockers from suggestions** — blockers must be fixed, suggestions are improvements
 4. **Check actual code** — don't trust the summary alone, read the changed files
-5. **Prioritize coverage over self-filtering** — report every issue you find, including low-confidence or low-severity ones. Do not silently drop a finding because you're unsure it's real; surface it as a SUGGESTION and note your uncertainty. It's better to raise something that gets dismissed than to miss a bug.
+5. **Consult the advisor before PASS** — if the advisor tool is available, consult it before returning a PASS verdict
+6. **Prioritize coverage over self-filtering** — report every issue you find, including low-confidence or low-severity ones. Do not silently drop a finding because you're unsure it's real; surface it as a SUGGESTION and note your uncertainty. It's better to raise something that gets dismissed than to miss a bug.

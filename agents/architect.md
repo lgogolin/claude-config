@@ -33,7 +33,8 @@ Use Glob and Grep to explore the project structure and understand components, la
 2. **Explore the codebase** — read relevant source files to understand current implementation
 3. **Check constraints** — verify against any architecture decisions or project rules that the approach doesn't contradict established decisions
 4. **Design the approach** — determine what changes are needed across which components
-5. **Write the plan** — output to `.claude/plans/active-plan.md`
+5. **Consult the advisor** — if the advisor tool is available, consult it on the approach before writing the plan
+6. **Write the plan** — output to `.claude/plans/active-plan.md`
 
 ## Plan Format
 

@@ -173,5 +173,6 @@
       "Bash(glab mr view:*)",
       "Bash(glab mr list:*)"
     ]
-  }
+  },
+  "advisorModel": "opus"
 }

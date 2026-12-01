@@ -2,6 +2,7 @@
 name: architect
 description: Plans and designs features across all project components. Read-only — produces plans, never modifies code.
 model: opus
+effort: high
 context: fork
 tools:
   - Read

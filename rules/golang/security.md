@@ -26,7 +26,7 @@ if apiKey == "" {
 
 ## File Paths From Untrusted Input
 
-Use `os.Root` — see [modern-go.md](./modern-go.md). Never rely on
+Use `os.Root` — see skill `go` (Containment section). Never rely on
 `filepath.Join` alone.
 
 ## Context & Timeouts

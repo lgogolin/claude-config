@@ -2,6 +2,7 @@
 name: reviewer
 description: Reviews implementer's code changes for quality, correctness, and convention adherence. Read-only — returns feedback, never modifies code.
 model: sonnet
+effort: high
 context: fork
 tools:
   - Read

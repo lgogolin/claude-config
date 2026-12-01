@@ -78,3 +78,4 @@ If you deviated from the plan, also append a `## What The Plan Got Wrong` sectio
 3. **Use project-preferred tools** — check CLAUDE.md for preferred tooling (MCP tools, CLI commands, etc.) and use those over generic alternatives
 4. **Verify shared code consistency** — if changing code shared across components, build and verify all consumers
 5. **Follow project conventions** — use the patterns, naming, and structure established in the existing codebase
+6. **Consult the advisor when an error repeats** — if the advisor tool is available and the same build or test error comes back twice, consult it before the next attempt

@@ -123,6 +123,15 @@ git clone <this-repo> ~/.claude
 
 Then run Claude Code. `settings.local.json` and `skills/learned/` populate locally and stay out of git.
 
+Then set up the filter that keeps `autoMode.environment` out of commits. It holds employer details. Claude Code reads `autoMode` only from `settings.json`, so the block cannot move to an ignored file.
+
+```sh
+git config filter.strip-automode-env.clean "jq --indent 2 'del(.autoMode.environment)'"
+git config filter.strip-automode-env.smudge cat
+```
+
+Without this config, git commits the block. Check with `git show :settings.json | jq .autoMode` before you push.
+
 ## Security
 
 - `.credentials.json` and `~/.claude.json` are gitignored — never commit OAuth tokens or anonymous IDs.

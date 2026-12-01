@@ -69,6 +69,8 @@ implementer
 <!-- What downstream work is needed -->
 ```
 
+If you deviated from the plan, also append a `## What The Plan Got Wrong` section to `.claude/plans/active-plan.md`. Say what the plan assumed and what was true. This section stays when the plan moves to `archive/`.
+
 ## Rules
 
 1. **Follow the plan** — implement what the architect designed. If the plan is unclear or seems wrong, flag it rather than improvising.
@@ -76,3 +78,4 @@ implementer
 3. **Use project-preferred tools** — check CLAUDE.md for preferred tooling (MCP tools, CLI commands, etc.) and use those over generic alternatives
 4. **Verify shared code consistency** — if changing code shared across components, build and verify all consumers
 5. **Follow project conventions** — use the patterns, naming, and structure established in the existing codebase
+6. **Consult the advisor when an error repeats** — if the advisor tool is available and the same build or test error comes back twice, consult it before the next attempt

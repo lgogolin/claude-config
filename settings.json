@@ -1,9 +1,20 @@
 {
   "cleanupPeriodDays": 7,
   "includeCoAuthoredBy": false,
-  "disabledMcpjsonServers": [
-    "grafana"
-  ],
+  "permissions": {
+    "defaultMode": "auto",
+    "ask": [
+      "Bash(* rsync *)",
+      "Bash(* scp *)",
+      "Bash(* sftp *)",
+      "Bash(* ssh *)",
+      "Bash(rsync *)",
+      "Bash(scp *)",
+      "Bash(sftp *)",
+      "Bash(ssh *)"
+    ]
+  },
+  "disabledMcpjsonServers": [],
   "skillOverrides": {
     "api-design": "off",
     "architecture-decision-records": "off",
@@ -14,45 +25,108 @@
     "docs-update": "off",
     "e2e-testing": "off",
     "frontend-patterns": "off",
-    "go-spec-reviewer": "off",
     "postgres-patterns": "off",
-    "security-scan": "off"
+    "security-scan": "off",
+    "deep-research": "off",
+    "docker-patterns": "off",
+    "nextjs-turbopack": "off",
+    "smart-commit": "off",
+    "strategic-compact": "off",
+    "continuous-learning": "off"
   },
   "hooks": {
-    "PreToolUse": [
+    "Notification": [
       {
-        "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/skills/strategic-compact/suggest-compact.sh",
-            "timeout": 5
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Waiting # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Auto # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' ToolFail # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Working # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Ended # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Idle # notchbar-agents-claude-hook"
           }
         ]
       }
     ],
     "Stop": [
       {
-        "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/skills/continuous-learning/evaluate-session.sh",
-            "timeout": 10
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Idle # notchbar-agents-claude-hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/lgogolin/Library/Application Support/Bartender/NotchBar/AgentStatus/hooks/claude-event-hook.sh' Working # notchbar-agents-claude-hook"
           }
         ]
       }
     ]
   },
   "enabledPlugins": {
-    "context7@claude-plugins-official": true,
     "caveman@caveman": true,
-    "superpowers@claude-plugins-official": true,
-    "warp@claude-code-warp": true,
-    "go@go-skills": true,
-    "go-spec-reviewer@go-skills": true,
     "cobra-viper@go-skills": true,
-    "go-release@go-skills": true
+    "context7@claude-plugins-official": true,
+    "go-release@go-skills": true,
+    "go-spec-reviewer@go-skills": true,
+    "go@go-skills": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": true,
+    "warp@claude-code-warp": true
   },
   "extraKnownMarketplaces": {
     "caveman": {
@@ -61,10 +135,10 @@
         "repo": "JuliusBrussee/caveman"
       }
     },
-    "victoriametrics-tools": {
+    "go-skills": {
       "source": {
         "source": "github",
-        "repo": "VictoriaMetrics/skills"
+        "repo": "spf13/go-skills"
       }
     },
     "patternfly-ai-helpers": {
@@ -73,23 +147,32 @@
         "repo": "patternfly/ai-helpers"
       }
     },
+    "victoriametrics-tools": {
+      "source": {
+        "source": "github",
+        "repo": "VictoriaMetrics/skills"
+      }
+    },
     "claude-code-warp": {
       "source": {
         "source": "github",
         "repo": "warpdotdev/claude-code-warp"
       }
-    },
-    "go-skills": {
-      "source": {
-        "source": "github",
-        "repo": "spf13/go-skills"
-      }
     }
   },
   "outputStyle": "ELI5",
-  "effortLevel": "high",
+  "effortLevel": "medium",
   "tui": "fullscreen",
   "autoMemoryEnabled": true,
   "autoDreamEnabled": true,
-  "theme": "dark"
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(glab mr view:*)",
+      "Bash(glab mr list:*)"
+    ]
+  },
+  "advisorModel": "opus"
 }

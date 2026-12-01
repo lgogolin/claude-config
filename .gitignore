@@ -59,3 +59,15 @@ settings.local.json
 
 # Skill toggle state
 .caveman-active
+
+# Per-machine runtime state
+*.bak
+.caveman-*
+daemon/
+daemon.log
+daemon.status.json
+policy-limits.json*
+remote-settings.json*
+state/
+jobs/
+feedback/

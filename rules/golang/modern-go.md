@@ -4,69 +4,27 @@ paths:
   - "**/go.mod"
   - "**/go.sum"
 ---
-# Modern Go (1.26 / 1.27)
+# Modern Go (1.26 / 1.27) — Patch
 
-> Patch on top of skill `go` (spf13), which is current through Go 1.25.
-> Only what the skill does not yet cover.
-
-## Go 1.27
-
-- **Generic methods** — methods can declare their own type parameters.
-  Interface methods still cannot.
-- **`encoding/json/v2` is stable.** Use it for new code. Stricter by default:
-  rejects invalid UTF-8 and duplicate object keys. Use
-  `encoding/json/jsontext` for token-level work.
-- **`uuid` is in the standard library.** Drop `github.com/google/uuid`.
-- `strings.CutLast` / `bytes.CutLast` — split at the last separator.
-- `net/http/httptest.NewTestServer` — in-memory server, no real socket.
-- `net/url.URL.Clone` and `Values.Clone` — deep copy.
-- `crypto/mldsa` (ML-DSA, FIPS 204) and ML-DSA in `crypto/tls`, `crypto/x509`.
-- `goroutineleak` pprof profile is now general. Endpoint:
-  `/debug/pprof/goroutineleak`. Finds goroutines blocked forever.
-- `go doc` accepts `package@version`.
-- **macOS 13 Ventura is the minimum.** Check this before you build for Darwin.
-
-## Go 1.26
-
-- **`new(expression)`** — makes a pointer to a computed value.
-  ```go
-  p := new(yearsSince(born))   // no temp variable needed
-  ```
-- **`errors.AsType[T]`** — typed `errors.As`, no output pointer.
-  ```go
-  if pe, ok := errors.AsType[*fs.PathError](err); ok { ... }
-  ```
-- `log/slog.NewMultiHandler` — send one record to several handlers.
-- `bytes.Buffer.Peek`, `testing.T.ArtifactDir()`, `reflect` iterator methods.
-- `crypto/hpke` — RFC 9180 hybrid public key encryption.
-- **Green Tea GC is on by default.** 10–40% less GC overhead. No code change.
-- New scheduler metrics: `/sched/goroutines`, `/sched/threads:threads`.
+> Patch on top of skill `go` (spf13), which covers Go through 1.27.
+> Only what the skill does not cover. Source: go.dev/doc/go1.26, go.dev/doc/go1.27.
 
 ## Tooling
 
-- **`go fix` is the modernizer.** It rewrites old code to current idioms.
-  Run it before a manual refactor:
-  ```bash
-  go fix -diff ./...   # preview
-  go fix ./...         # apply
-  ```
-- `go mod init` now writes a go.mod one minor version *below* the toolchain.
-  Set the line by hand if you need 1.27 features.
-- `cmd/doc` is gone. Use `go doc`.
+- **`go fix` is the modernizer** (1.26). It rewrites code to current idioms.
+  Run it before a manual refactor: `go fix ./...`
+- **`go mod init` writes `go 1.(N-1).0`** (1.26). A 1.27 toolchain writes
+  `go 1.26.0`. Set the line by hand to use 1.27 features.
+- **Go 1.27 needs macOS 13 Ventura or later.**
 
-## Safe file paths: `os.Root` (Go 1.24)
+## Changes That Break A Build Or Change A Diff
 
-The skill does not cover this. Any path built from untrusted input must go
-through `os.Root`. It cannot escape the directory, even through symlinks.
-
-```go
-root, err := os.OpenRoot("/srv/uploads")
-if err != nil {
-    return err
-}
-defer root.Close()
-
-f, err := root.Open(userSuppliedName)  // "../../etc/passwd" fails here
-```
-
-Never use `filepath.Join(base, userInput)` as your only defence.
+- Removed GODEBUG settings (`asynctimerchan`, `gotypesalias`, `tls10server`, ...)
+  accept only their final default. An old value in `go.mod` or `//go:debug`
+  fails the build (1.27).
+- `gofmt` alignment changed. Old code can get whitespace-only diffs (1.27).
+- `go vet` reports `%w` with a pointer to an error type (`*E`) (1.27).
+- `go mod tidy` merges `require` blocks into at most two (1.27).
+- `net/url.Parse` rejects colons in the host, e.g. `http://h:80:80/` (1.26).
+- Crypto `GenerateKey`, `Sign` and similar ignore the `random` parameter (1.26).
+  Tests that pass a fixed reader for repeatable output now get random output.

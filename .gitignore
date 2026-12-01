@@ -71,3 +71,6 @@ remote-settings.json*
 state/
 jobs/
 feedback/
+
+# Employer-specific autoMode.environment, injected by the smudge filter
+automode-environment.json
